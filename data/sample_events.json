@@ -1,0 +1,187 @@
+{
+  "events": [
+    {
+      "provider": "entra_id",
+      "record": {
+        "id": "entra-risk-001",
+        "createdDateTime": "2026-12-01T09:00:00Z",
+        "userPrincipalName": "analyst.demo@example.test",
+        "ipAddress": "198.51.100.23",
+        "appDisplayName": "Microsoft 365",
+        "riskLevelDuringSignIn": "high",
+        "riskEventTypes": [
+          "unfamiliarFeatures"
+        ],
+        "conditionalAccessStatus": "failure",
+        "status": {
+          "errorCode": 50126
+        }
+      }
+    },
+    {
+      "provider": "azure_activity",
+      "record": {
+        "id": "azure-rbac-001",
+        "eventTimestamp": "2026-12-01T09:15:00Z",
+        "caller": "automation.demo@example.test",
+        "callerIpAddress": "203.0.113.8",
+        "operationName": {
+          "value": "Microsoft.Authorization/roleAssignments/write"
+        },
+        "activityStatusValue": "Succeeded",
+        "resourceId": "/subscriptions/demo/resourceGroups/lab/providers/Microsoft.Authorization/roleAssignments/demo",
+        "category": {
+          "value": "Administrative"
+        },
+        "authorization": {
+          "action": "Microsoft.Authorization/roleAssignments/write"
+        }
+      }
+    },
+    {
+      "provider": "cloudtrail",
+      "record": {
+        "eventID": "ct-iam-001",
+        "eventTime": "2026-12-01T09:20:00Z",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "AttachRolePolicy",
+        "sourceIPAddress": "203.0.113.19",
+        "userIdentity": {
+          "type": "IAMUser",
+          "userName": "deployment-operator",
+          "arn": "arn:aws:iam::111122223333:user/deployment-operator"
+        },
+        "requestParameters": {
+          "roleName": "LabAdminRole",
+          "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        }
+      }
+    },
+    {
+      "provider": "guardduty",
+      "record": {
+        "id": "gd-priv-001",
+        "type": "PrivilegeEscalation:IAMUser/AnomalousBehavior",
+        "severity": 8.0,
+        "createdAt": "2026-12-01T09:25:00Z",
+        "updatedAt": "2026-12-01T09:25:00Z",
+        "title": "Unusual IAM privilege activity in lab account",
+        "accountId": "111122223333",
+        "resource": {
+          "resourceType": "AccessKey",
+          "accessKeyDetails": {
+            "userName": "deployment-operator",
+            "userType": "IAMUser",
+            "accessKeyId": "ASIAEXAMPLE"
+          }
+        },
+        "service": {
+          "action": {
+            "awsApiCallAction": {
+              "remoteIpDetails": {
+                "ipAddressV4": "203.0.113.19"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "provider": "cloudtrail",
+      "record": {
+        "eventID": "ct-read-001",
+        "eventTime": "2026-12-01T10:00:00Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "awsRegion": "ap-south-1",
+        "sourceIPAddress": "203.0.113.44",
+        "userAgent": "aws-cli/2.x",
+        "userIdentity": {
+          "type": "IAMUser",
+          "userName": "lab-reader",
+          "arn": "arn:aws:iam::111122223333:user/lab-reader"
+        },
+        "requestParameters": {
+          "bucketName": "demo-sensitive-bucket",
+          "key": "exports/customer-001.csv"
+        },
+        "responseElements": null,
+        "additionalEventData": {
+          "bytesTransferredOut": "1048576"
+        }
+      }
+    },
+     {
+      "provider": "cloudtrail",
+      "record": {
+        "eventID": "ct-read-002",
+        "eventTime": "2026-12-01T10:00:30Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "sourceIPAddress": "203.0.113.44",
+        "userIdentity": {
+          "userName": "lab-reader",
+          "arn": "arn:aws:iam::111122223333:user/lab-reader"
+        },
+        "requestParameters": {
+          "bucketName": "demo-sensitive-bucket",
+          "key": "exports/customer-002.csv"
+        }
+      }
+    },
+    {
+      "provider": "cloudtrail",
+      "record": {
+        "eventID": "ct-read-003",
+        "eventTime": "2026-12-01T10:01:00Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "sourceIPAddress": "203.0.113.44",
+        "userIdentity": {
+          "userName": "lab-reader",
+          "arn": "arn:aws:iam::111122223333:user/lab-reader"
+        },
+        "requestParameters": {
+          "bucketName": "demo-sensitive-bucket",
+          "key": "exports/customer-003.csv"
+        }
+      }
+    },
+    {
+      "provider": "cloudtrail",
+      "record": {
+        "eventID": "ct-read-004",
+        "eventTime": "2026-12-01T10:01:30Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "sourceIPAddress": "203.0.113.44",
+        "userIdentity": {
+          "userName": "lab-reader",
+          "arn": "arn:aws:iam::111122223333:user/lab-reader"
+        },
+        "requestParameters": {
+          "bucketName": "demo-sensitive-bucket",
+          "key": "exports/customer-004.csv"
+        }
+      }
+    },
+    {
+      "provider": "cloudtrail",
+      "record": {
+        "eventID": "ct-read-005",
+        "eventTime": "2026-12-01T10:02:00Z",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "sourceIPAddress": "203.0.113.44",
+        "userIdentity": {
+          "userName": "lab-reader",
+          "arn": "arn:aws:iam::111122223333:user/lab-reader"
+        },
+        "requestParameters": {
+          "bucketName": "demo-sensitive-bucket",
+          "key": "exports/customer-005.csv"
+        }
+      }
+    }
+  ]
+}
