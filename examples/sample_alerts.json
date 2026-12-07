@@ -1,0 +1,53 @@
+{
+  "project": "hybrid-cloud-incident-response-playbooks",
+  "dataset": "Synthetic demonstration events",
+  "events_processed": 9,
+  "alert_count": 5,
+  "alerts": [
+    {
+      "rule_id": "ANOMALOUS_SIGN_IN",
+      "severity": "high",
+      "evidence_event_ids": [
+        "entra-risk-001"
+      ],
+      "recommended_playbook": "playbooks/01-anomalous-sign-in.md"
+    },
+    {
+      "rule_id": "CLOUD_PRIVILEGE_CHANGE",
+      "severity": "high",
+      "evidence_event_ids": [
+        "azure-rbac-001"
+      ],
+      "recommended_playbook": "playbooks/02-cloud-privilege-escalation.md"
+    },
+    {
+      "rule_id": "CLOUD_PRIVILEGE_CHANGE",
+      "severity": "high",
+      "evidence_event_ids": [
+        "ct-iam-001"
+      ],
+      "recommended_playbook": "playbooks/02-cloud-privilege-escalation.md"
+    },
+    {
+      "rule_id": "CLOUD_PRIVILEGE_CHANGE",
+      "severity": "high",
+      "evidence_event_ids": [
+        "gd-priv-001"
+      ],
+      "recommended_playbook": "playbooks/02-cloud-privilege-escalation.md"
+    },
+    {
+      "rule_id": "SUSPICIOUS_STORAGE_ACCESS",
+      "severity": "high",
+      "evidence_event_ids": [
+        "ct-read-001",
+        "ct-read-002",
+        "ct-read-003",
+        "ct-read-004",
+        "ct-read-005"
+      ],
+      "recommended_playbook": "playbooks/03-suspicious-storage-access.md"
+    }
+  ],
+  "note": "This is a compact sample summary. Run detect.py to generate the full report."
+}
