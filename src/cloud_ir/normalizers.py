@@ -124,7 +124,7 @@ def normalize(provider: str, record: dict[str, Any], index: int = 0) -> dict[str
     elif provider == "cloudtrail":
         identity = record.get("userIdentity") or {}
         principal = identity.get("arn") or identity.get("userName") or identity.get("principalId") or "unknown"
-        request = record.get("eqquestParameters") or {}
+        request = record.get("requestParameters") or {}
         resources = record.get("resources") or []
         resource = request.get("bucketName") or request.get("key")
         if not resource and resources and isinstance(resources[0], dict):
